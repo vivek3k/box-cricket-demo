@@ -35,6 +35,7 @@ function SignupPage() {
       try {
         localStorage.setItem("user_session", "1");
         localStorage.setItem("user_name", result.firstName);
+        window.dispatchEvent(new Event("storage"));
       } catch {}
       navigate({ to: "/dashboard" });
     }, 500);

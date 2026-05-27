@@ -28,6 +28,7 @@ function LoginPage() {
         if (user) {
           localStorage.setItem("user_session", "1");
           localStorage.setItem("user_name", user.firstName);
+          window.dispatchEvent(new Event("storage"));
           navigate({ to: "/dashboard" });
         } else {
           setError("Invalid email or password.");

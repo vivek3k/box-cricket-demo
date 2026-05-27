@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/contexts/ThemeContext";
 
@@ -11,9 +11,34 @@ const links = [
 ] as const;
 
 export function SiteNav() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled]     = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [userName, setUserName]     = useState<string | null>(null);
   const { theme, toggleTheme } = useTheme();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const sync = () => {
+      try {
+        const session = localStorage.getItem("user_session");
+        const name    = localStorage.getItem("user_name");
+        setUserName(session === "1" && name ? name : null);
+      } catch { setUserName(null); }
+    };
+    sync();
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem("user_session");
+      localStorage.removeItem("user_name");
+    } catch {}
+    setUserName(null);
+    setMobileOpen(false);
+    navigate({ to: "/" });
+  };
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 24);
@@ -94,12 +119,26 @@ export function SiteNav() {
                 </svg>
               )}
             </motion.button>
-            <Link
-              to="/login"
-              className="hidden md:flex px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-ink transition-colors"
-            >
-              LOGIN
-            </Link>
+            {userName ? (
+              <div className="hidden md:flex items-center gap-2">
+                <Link to="/dashboard"
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-secondary transition-colors group">
+                  <div className="size-7 bg-lime rounded-full flex items-center justify-center text-xs font-bold text-ink uppercase">
+                    {userName[0]}
+                  </div>
+                  <span className="text-xs font-bold capitalize text-ink">{userName}</span>
+                </Link>
+                <button onClick={handleLogout}
+                  className="px-3 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-ink hover:bg-secondary transition-colors">
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <Link to="/login"
+                className="hidden md:flex px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-ink transition-colors">
+                LOGIN
+              </Link>
+            )}
             <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
               <Link
                 to="/book"
@@ -163,14 +202,32 @@ export function SiteNav() {
               </motion.div>
             ))}
             <div className="mt-2 pt-2 border-t border-border flex gap-2">
-              <Link to="/login" onClick={() => setMobileOpen(false)}
-                className="flex-1 text-center py-2.5 rounded-xl text-sm font-bold hover:bg-secondary transition-colors">
-                Login
-              </Link>
-              <Link to="/book" onClick={() => setMobileOpen(false)}
-                className="flex-1 text-center py-2.5 rounded-xl text-sm font-bold bg-lime text-ink hover:bg-lime/80 transition-colors">
-                Book Now
-              </Link>
+              {userName ? (
+                <>
+                  <Link to="/dashboard" onClick={() => setMobileOpen(false)}
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold hover:bg-secondary transition-colors">
+                    <div className="size-6 bg-lime rounded-full flex items-center justify-center text-xs font-bold text-ink uppercase">
+                      {userName[0]}
+                    </div>
+                    <span className="capitalize">{userName}</span>
+                  </Link>
+                  <button onClick={handleLogout}
+                    className="flex-1 py-2.5 rounded-xl text-sm font-bold text-destructive hover:bg-destructive/10 transition-colors">
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" onClick={() => setMobileOpen(false)}
+                    className="flex-1 text-center py-2.5 rounded-xl text-sm font-bold hover:bg-secondary transition-colors">
+                    Login
+                  </Link>
+                  <Link to="/book" onClick={() => setMobileOpen(false)}
+                    className="flex-1 text-center py-2.5 rounded-xl text-sm font-bold bg-lime text-ink hover:bg-lime/80 transition-colors">
+                    Book Now
+                  </Link>
+                </>
+              )}
             </div>
             <button
               onClick={toggleTheme}
