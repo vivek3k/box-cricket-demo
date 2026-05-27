@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48">
+  <!-- Diamond mark -->
+  <rect x="6" y="6" width="36" height="36" rx="8" fill="#8FE050"/>
+  <rect x="15" y="15" width="18" height="18" rx="2" fill="#1a1c2e" transform="rotate(45 24 24)"/>
+  <!-- BoxPlay text -->
+  <text x="52" y="34" font-family="'Syne', 'Arial Black', sans-serif" font-weight="800" font-size="26" fill="#1a1c2e" letter-spacing="-0.5">Box<tspan fill="#8FE050">Play</tspan></text>
+</svg>
