@@ -34,7 +34,7 @@ function DashboardPage() {
       <SiteNav />
 
       {/* Header */}
-      <section className="pt-36 pb-10 px-6 relative overflow-hidden">
+      <section className="pt-36 pb-10 px-4 sm:px-6 relative overflow-hidden">
         <div className="absolute -top-20 -right-20 size-[400px] bg-sky/25 blur-[120px] rounded-full pointer-events-none" />
         <div className="absolute bottom-0 left-0 size-[300px] bg-lime/15 blur-[100px] rounded-full pointer-events-none" />
         <div className="relative max-w-7xl mx-auto">
@@ -48,7 +48,7 @@ function DashboardPage() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.06, ease: [0.2, 0.7, 0, 1] as any }}
-            className="font-display font-extrabold uppercase text-5xl md:text-6xl leading-none"
+            className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl leading-none"
           >
             Your <span className="text-gradient-brand">bookings</span>
           </motion.h1>
@@ -56,7 +56,7 @@ function DashboardPage() {
       </section>
 
       {/* Quick stats */}
-      <section className="px-6 pb-8">
+      <section className="px-4 sm:px-6 pb-8">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
           {stats.map((s, i) => (
             <motion.div
@@ -74,7 +74,7 @@ function DashboardPage() {
       </section>
 
       {/* Bookings table */}
-      <section className="px-6 pb-24">
+      <section className="px-4 sm:px-6 pb-24">
         <div className="max-w-7xl mx-auto">
           <motion.h2
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}

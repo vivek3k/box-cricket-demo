@@ -37,7 +37,7 @@ function ContactPage() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.06, ease: [0.2, 0.7, 0, 1] }}
-            className="font-display font-extrabold uppercase text-5xl md:text-7xl mb-4 leading-none"
+            className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-7xl mb-4 leading-none"
           >
             We'd love to <span className="text-gradient-brand">hear you</span>
           </motion.h1>
@@ -61,7 +61,7 @@ function ContactPage() {
           >
             <h2 className="font-display font-extrabold uppercase text-2xl mb-6">Send a message</h2>
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {["Name", "Phone"].map((lbl) => (
                   <div key={lbl}>
                     <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5 block">{lbl}</label>

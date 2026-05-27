@@ -33,7 +33,7 @@ export function Hero() {
           {/* Headline */}
           <motion.h1
             {...fadeUp(0.08)}
-            className="font-display font-extrabold text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-6 uppercase text-ink"
+            className="font-display font-extrabold text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-[0.95] mb-6 uppercase text-ink"
           >
             Box cricket,
             <br />
@@ -104,7 +104,7 @@ export function Hero() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.55, duration: 0.5, ease: [0.2, 0.7, 0, 1] as any }}
-              className="absolute -bottom-6 -left-6 bg-card p-4 rounded-2xl shadow-orange animate-float-y border border-border"
+              className="absolute -bottom-6 -left-6 bg-card p-4 rounded-2xl shadow-orange animate-float-y border border-border hidden sm:block"
             >
               <div className="text-3xl font-display font-extrabold text-orange">4.9</div>
               <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Avg Rating</div>
@@ -115,7 +115,7 @@ export function Hero() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.65, duration: 0.5, ease: [0.2, 0.7, 0, 1] as any }}
-              className="absolute -top-6 -right-6 bg-card p-4 rounded-2xl shadow-sky animate-float-y [animation-delay:1.5s] border border-border"
+              className="absolute -top-6 -right-6 bg-card p-4 rounded-2xl shadow-sky animate-float-y [animation-delay:1.5s] border border-border hidden sm:block"
             >
               <div className="text-3xl font-display font-extrabold text-sky">500+</div>
               <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Teams Playing</div>

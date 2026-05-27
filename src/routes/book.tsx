@@ -141,7 +141,7 @@ function BookPage() {
     <main className="min-h-screen bg-background text-foreground">
       <SiteNav />
 
-      <section className="pt-36 pb-24 px-6 relative overflow-hidden">
+      <section className="pt-36 pb-28 lg:pb-24 px-4 sm:px-6 relative overflow-hidden">
         <div className="absolute -top-20 -left-20 size-[400px] bg-lime/30 blur-[120px] rounded-full pointer-events-none" />
         <div className="absolute bottom-20 right-0  size-[300px] bg-sky/20  blur-[100px] rounded-full pointer-events-none" />
 
@@ -169,7 +169,7 @@ function BookPage() {
             className="text-xs font-bold uppercase tracking-widest text-orange mb-2">Reserve</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.06, ease: [0.2, 0.7, 0, 1] as any }}
-            className="font-display font-extrabold uppercase text-5xl md:text-6xl mb-2 leading-none">
+            className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl mb-2 leading-none">
             <span className="text-gradient-brand">The Green Box</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}
@@ -191,17 +191,17 @@ function BookPage() {
                   {/* Date picker */}
                   <div className="card-soft rounded-3xl p-6">
                     <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-bold">1. Select Date</h3>
-                    <div className="grid grid-cols-7 gap-2">
+                    <div className="grid grid-cols-7 gap-1 sm:gap-2">
                       {days.map((d, i) => (
                         <motion.button key={i} onClick={() => { setDay(i); setStartIdx(null); setEndIdx(null); }}
                           whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }}
-                          className={`p-3 rounded-xl text-center transition-all ${
+                          className={`p-1.5 sm:p-3 rounded-xl text-center transition-all ${
                             day === i ? "bg-lime text-ink shadow-lime" : "bg-secondary hover:bg-yellow/50"
                           }`}>
-                          <div className="text-[10px] uppercase tracking-widest opacity-70 font-bold">
+                          <div className="text-[8px] sm:text-[10px] uppercase tracking-widest opacity-70 font-bold">
                             {d.toLocaleDateString("en-US", { weekday: "short" })}
                           </div>
-                          <div className="text-2xl font-display font-extrabold mt-1">{d.getDate()}</div>
+                          <div className="text-base sm:text-2xl font-display font-extrabold mt-0.5 sm:mt-1">{d.getDate()}</div>
                         </motion.button>
                       ))}
                     </div>
@@ -304,16 +304,16 @@ function BookPage() {
                         {endIdx !== null && (
                           <motion.div
                             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                            className="mt-5 bg-lime/10 border border-lime/25 rounded-2xl px-5 py-4 flex items-center gap-3"
+                            className="mt-5 bg-lime/10 border border-lime/25 rounded-2xl px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3"
                           >
-                            <span className="text-2xl">🏏</span>
+                            <span className="text-2xl hidden sm:block">🏏</span>
                             <div className="flex-1">
-                              <p className="text-xs text-muted-foreground font-semibold mb-0.5">Your session</p>
-                              <p className="font-mono font-bold text-base">
+                              <p className="text-xs text-muted-foreground font-semibold mb-1">Your session</p>
+                              <p className="font-mono font-bold text-sm sm:text-base flex flex-wrap items-center gap-x-2 gap-y-1">
                                 <span className="text-lime">{times[startIdx]}</span>
-                                <span className="text-muted-foreground mx-2">→</span>
+                                <span className="text-muted-foreground">→</span>
                                 <span className="text-sky">{times[endIdx]}</span>
-                                <span className="text-muted-foreground ml-2 text-xs">({endIdx - startIdx} hr{endIdx - startIdx > 1 ? "s" : ""})</span>
+                                <span className="text-muted-foreground text-xs">({endIdx - startIdx} hr{endIdx - startIdx > 1 ? "s" : ""})</span>
                               </p>
                             </div>
                             <span className="font-display font-extrabold text-2xl text-orange">
@@ -438,7 +438,7 @@ function BookPage() {
                               </motion.button>
                             </div>
                           </div>
-                          <div className="bg-yellow/20 border border-yellow/40 rounded-2xl p-4 flex items-center justify-between">
+                          <div className="bg-yellow/20 border border-yellow/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                             <div>
                               <p className="text-xs text-muted-foreground font-semibold">Amount to pay</p>
                               <p className="font-display font-extrabold text-3xl">₹{finalTotal}</p>
@@ -464,13 +464,13 @@ function BookPage() {
                               { label: "IFSC Code",      val: "HDFC0001234" },
                               { label: "Bank",           val: "HDFC Bank, Andheri Branch" },
                             ].map((row) => (
-                              <div key={row.label} className="flex justify-between items-center">
+                              <div key={row.label} className="flex flex-wrap justify-between items-center gap-x-4 gap-y-0.5">
                                 <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{row.label}</span>
                                 <span className="font-mono font-bold text-sm text-ink">{row.val}</span>
                               </div>
                             ))}
                           </div>
-                          <div className="bg-yellow/20 border border-yellow/40 rounded-2xl p-4 flex items-center justify-between">
+                          <div className="bg-yellow/20 border border-yellow/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                             <div>
                               <p className="text-xs text-muted-foreground font-semibold">Amount to transfer</p>
                               <p className="font-display font-extrabold text-3xl">₹{finalTotal}</p>
@@ -486,6 +486,19 @@ function BookPage() {
                         </motion.div>
                       )}
                     </AnimatePresence>
+                  </div>
+
+                  {/* Mobile confirm button */}
+                  <div className="lg:hidden space-y-3">
+                    <motion.button
+                      onClick={handleConfirmBooking}
+                      whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+                      className="w-full py-4 bg-lime text-ink font-bold rounded-2xl shadow-lime hover:shadow-none transition-all">
+                      ✓ I'VE PAID — CONFIRM BOOKING
+                    </motion.button>
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest text-center font-bold">
+                      Payment verified within 5 minutes
+                    </p>
                   </div>
 
                   <button onClick={() => setStep("select")}
@@ -600,6 +613,30 @@ function BookPage() {
         </div>
       </section>
       <SiteFooter />
+
+      {/* Mobile sticky bottom CTA — select step only */}
+      {step === "select" && (
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-card/95 border-t border-border p-4 backdrop-blur-md">
+          <div className="flex items-center justify-between gap-4 max-w-lg mx-auto">
+            <div>
+              <p className="text-xs text-muted-foreground font-semibold">
+                {hasSelection ? `${duration} hr${duration > 1 ? "s" : ""} · The Green Box` : "Select a slot to continue"}
+              </p>
+              <p className="font-display font-extrabold text-2xl">
+                {hasSelection ? `₹${finalTotal}` : "—"}
+              </p>
+            </div>
+            <motion.button
+              disabled={!hasSelection}
+              onClick={handleProceedToPayment}
+              whileHover={hasSelection ? { scale: 1.02 } : {}}
+              whileTap={hasSelection ? { scale: 0.98 } : {}}
+              className="px-5 py-3.5 bg-lime text-ink font-bold rounded-2xl disabled:opacity-40 enabled:shadow-lime transition-all whitespace-nowrap text-sm">
+              PROCEED →
+            </motion.button>
+          </div>
+        </div>
+      )}
 
       {/* Auth prompt modal */}
       <AnimatePresence>

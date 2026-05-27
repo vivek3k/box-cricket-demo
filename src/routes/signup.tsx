@@ -85,7 +85,7 @@ function SignupPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5 block">First name</label>
                 <input type="text" value={firstName} onChange={e => setFirstName(e.target.value)}

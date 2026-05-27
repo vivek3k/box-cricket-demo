@@ -52,7 +52,7 @@ function AboutPage() {
             <motion.p {...fadeUp(0)} className="text-xs font-bold uppercase tracking-widest text-orange mb-3">
               Our Story
             </motion.p>
-            <motion.h1 {...fadeUp(0.06)} className="font-display font-extrabold text-5xl md:text-6xl lg:text-7xl uppercase leading-[0.95] mb-6">
+            <motion.h1 {...fadeUp(0.06)} className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl uppercase leading-[0.95] mb-6">
               Built for <br />
               <span className="text-gradient-brand">box cricket</span><br />
               lovers.
@@ -83,7 +83,7 @@ function AboutPage() {
             <motion.div
               initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ delay: 0.4, duration: 0.5 }}
-              className="absolute -bottom-5 -left-5 bg-card border border-border p-4 rounded-2xl shadow-orange"
+              className="absolute -bottom-5 -left-5 bg-card border border-border p-4 rounded-2xl shadow-orange hidden sm:block"
             >
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-0.5">Founded</p>
               <p className="font-display font-extrabold text-2xl text-orange">2023</p>
@@ -91,7 +91,7 @@ function AboutPage() {
             <motion.div
               initial={{ opacity: 0, y: -16 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ delay: 0.5, duration: 0.5 }}
-              className="absolute -top-5 -right-5 bg-lime text-ink p-4 rounded-2xl shadow-lime"
+              className="absolute -top-5 -right-5 bg-lime text-ink p-4 rounded-2xl shadow-lime hidden sm:block"
             >
               <p className="text-xs font-bold uppercase tracking-widest mb-0.5">Cities</p>
               <p className="font-display font-extrabold text-2xl">Mumbai</p>
