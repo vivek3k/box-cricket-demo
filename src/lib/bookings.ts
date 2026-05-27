@@ -1,5 +1,6 @@
 export type Booking = {
   id: string;
+  userId: string;
   turf: string;
   area: string;
   date: string;
@@ -12,16 +13,30 @@ export type Booking = {
 
 const KEY = "bp_bookings";
 
-export function saveBooking(b: Omit<Booking, "id" | "status">): Booking {
-  const booking: Booking = { ...b, id: Date.now().toString(), status: "Confirmed" };
-  const all = getBookings();
+function currentUserId(): string {
+  try { return localStorage.getItem("user_name") || "guest"; } catch { return "guest"; }
+}
+
+export function saveBooking(b: Omit<Booking, "id" | "status" | "userId">): Booking {
+  const booking: Booking = {
+    ...b,
+    id: Date.now().toString(),
+    userId: currentUserId(),
+    status: "Confirmed",
+  };
+  const all = getAllBookings();
   all.unshift(booking);
   try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {}
   return booking;
 }
 
-export function getBookings(): Booking[] {
+function getAllBookings(): Booking[] {
   try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+}
+
+export function getBookings(): Booking[] {
+  const uid = currentUserId();
+  return getAllBookings().filter(b => b.userId === uid);
 }
 
 export function isLoggedIn(): boolean {
